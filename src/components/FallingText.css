@@ -1,0 +1,49 @@
+/* FallingText — physics-based falling word animation.
+   Words start inline, then become absolutely-positioned physics
+   bodies that fall and can be dragged. */
+
+.falling-text-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  padding-top: 1em;
+}
+
+.falling-text-target {
+  display: inline-block;
+}
+
+.word {
+  display: inline-block;
+  margin: 0 6px;
+  user-select: none;
+  font-family: var(--f-en-serif);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.highlighted {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.falling-text-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Mobile: smaller font, tighter spacing. */
+@media (max-width: 720px) {
+  .word {
+    margin: 0 4px;
+  }
+  .falling-text-container {
+    padding-top: 0.5em;
+  }
+}

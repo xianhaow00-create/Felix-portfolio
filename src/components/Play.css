@@ -1,0 +1,201 @@
+/* Hobbies — gold-framed mosaic cards + a dark interactive meteor board. */
+
+.hobbies {
+  background: var(--bg);
+}
+
+.hobbies__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(18px, 2vw, 32px);
+  margin-bottom: clamp(8px, 1.5vw, 16px);
+}
+
+.hobby {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Gold frame + cream mat (the "mat" is the padded cream background
+   between the gold border and the mosaic "photo" — gives the card a
+   proper framed-print look instead of the art being flush against
+   the gold edge). */
+.hobby__frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: #f5efe0;                /* cream mat */
+  border: 1.5px solid rgba(232, 184, 90, 0.85);  /* gold frame */
+  border-radius: 10px;
+  box-shadow: 0 22px 50px -32px rgba(0, 0, 0, 0.55);
+  padding: clamp(14px, 2vw, 22px);    /* the mat gap */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s var(--ease-out, cubic-bezier(.2,.7,.2,1)),
+              box-shadow 0.4s var(--ease, ease);
+}
+
+.hobby:hover .hobby__frame {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.6),
+              0 0 0 1px rgba(232, 184, 90, 0.45);
+}
+
+.hobby__art {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mosaic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+  overflow: visible;
+}
+
+.hobby__caption {
+  margin-top: clamp(14px, 1.6vw, 22px);
+  text-align: center;
+}
+
+.hobby__name {
+  font-family: var(--f-cn, 'Noto Serif SC', serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  margin: 0;
+}
+
+.hobby__en {
+  font-family: var(--f-en-serif, 'Playfair Display', serif);
+  font-style: italic;
+  color: var(--ink-3);
+  font-size: 0.85em;
+  margin-left: 2px;
+}
+
+.hobby__line {
+  margin: 6px 0 0;
+  font-family: var(--f-cn, 'Noto Sans SC', sans-serif);
+  font-size: clamp(0.82rem, 1.05vw, 0.95rem);
+  color: var(--ink-3);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 1080px) {
+  .hobbies__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .hobbies__grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto clamp(8px, 1.5vw, 16px);
+  }
+}
+
+/* === Hobby cards: interactive mosaic illustrations ===================
+   Per user feedback: each card is a small interactive scene (map walk,
+   book flip, badminton fly, tarot draw). The frame still lifts/tilts on
+   hover; the illustration motion lives inside each SVG so it never fights
+   the card transform. ================================================== */
+
+.hobby__art { cursor: pointer; }
+
+/* Travel — walking bob while the figure moves to a tapped landmark */
+.twalk {
+  animation: twalk 0.32s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@keyframes twalk {
+  from { transform: translateY(0) rotate(-2deg); }
+  to   { transform: translateY(-2px) rotate(2deg); }
+}
+
+/* Reading — a page lifts away to reveal the next one */
+.rflip { animation: rflip 0.6s ease forwards; }
+@keyframes rflip {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* Badminton — shuttlecock flies to the racket + racket swing on hover */
+.bfly {
+  transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.bfly.on { transform: translate(-46px, -2px) rotate(-28deg); }
+.bhit {
+  transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.bhit.on { transform: rotate(-20deg); }
+
+/* Mystic — tarot cards gently float. Uses the CSS `translate` property
+   (not `transform`) so it composes with the SVG transform attribute on
+   the same <g> instead of wiping out the card's position. */
+.mcard { animation: mbob 3.4s ease-in-out infinite; }
+@keyframes mbob {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -3px; }
+}
+
+/* Round 9c: visible wash/riffle shuffle. Cards gather ~70% toward centre
+   (--gx), with a per-card vertical scatter (--sy) + tilt (--rot), then riffle
+   left/right a touch and settle back to their fanned positions. Uses the CSS
+   `translate`/`rotate` individual properties so it composes with the SVG
+   transform attribute (position) instead of wiping it out. */
+@keyframes mysticShuffle {
+  0%   { translate: 0 0; rotate: 0deg; }
+  18%  { translate: var(--gx, 0) var(--sy, 0); rotate: var(--rot, 0deg); }
+  38%  { translate: calc(var(--gx, 0) - 9px) var(--sy, 0); rotate: var(--rot, 0deg); }
+  58%  { translate: calc(var(--gx, 0) + 9px) var(--sy, 0); rotate: var(--rot, 0deg); }
+  78%  { translate: var(--gx, 0) var(--sy, 0); rotate: var(--rot, 0deg); }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+
+/* Hover: 3D tilt + lift + warmer gold ring. Replaces the flat lift. */
+.hobby:hover .hobby__frame {
+  transform: perspective(900px) rotateX(5deg) rotateY(-5deg) translateY(-6px);
+  box-shadow:
+    0 32px 64px -28px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(232, 184, 90, 0.5),
+    inset 0 0 0 6px rgba(255, 255, 255, 0.4);
+}
+
+/* Click pulse: snappy press + golden ring radiating outward. */
+.hobby:active .hobby__frame {
+  transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-2px) scale(0.985);
+  transition-duration: 0.12s;
+}
+.hobby__frame::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 8px;
+  border: 2px solid rgba(232, 184, 90, 0.85);
+  opacity: 0;
+  pointer-events: none;
+}
+.hobby:active .hobby__frame::after {
+  animation: hobbyPulse 0.55s ease-out;
+}
+@keyframes hobbyPulse {
+  0%   { opacity: 0.95; transform: scale(1); }
+  100% { opacity: 0;    transform: scale(1.08); }
+}
+
+/* Honor reduced-motion: stop the ambient loops, keep the lift. */
+@media (prefers-reduced-motion: reduce) {
+  .twalk, .mcard { animation: none !important; }
+  .hobby:hover .hobby__frame { transform: translateY(-4px); }
+}

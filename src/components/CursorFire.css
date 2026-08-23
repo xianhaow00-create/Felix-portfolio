@@ -1,0 +1,30 @@
+.cursor-fire {
+  position: fixed;
+  top: 0; left: 0;
+  width: 320px; height: 320px;
+  pointer-events: none;
+  z-index: 90;                /* 低于 sticky nav(100)，不染色导航文字 */
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 248, 200, 0.95) 0%,
+    rgba(255, 184, 70, 0.78) 6%,
+    rgba(244, 100, 44, 0.62) 16%,
+    rgba(212, 56, 36, 0.40) 30%,
+    rgba(180, 38, 26, 0.18) 48%,
+    rgba(160, 30, 22, 0.08) 62%,
+    transparent 72%
+  );
+  mix-blend-mode: multiply;   /* 暖色叠在暖米底上变深暖，与全站 token 统一 */
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.6s ease;
+  filter: blur(8px);
+}
+
+@media (max-width: 900px) {
+  .cursor-fire { display: none; }   /* 移动端不显示（触屏无 mouse） */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-fire { display: none; }
+}

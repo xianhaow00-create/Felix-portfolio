@@ -1,0 +1,73 @@
+.true-focus-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28em 0.42em;
+  justify-content: center;
+  align-items: baseline;
+  line-height: 1.05;
+}
+
+.true-focus-word {
+  font-family: var(--f-display);
+  font-size: clamp(1.7rem, 4.4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--on-dark);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.12em 0.34em;
+  /* Auto mode: CSS animation drives blur + border. */
+  filter: blur(var(--blur));
+  animation-name: true-focus-cycle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  /* The whole block rises into view via .about__focus.reveal (block-level
+     translateY). Words themselves no longer rise individually — the user
+     wanted the area to shift up as one, not word-by-word. */
+  opacity: 1;
+  transform: none;
+  will-change: filter, border-color;
+}
+
+/* (per-word rise-in removed per feedback — keep block-level reveal only) */
+
+/* manual mode: inline filter wins, animation disabled via component */
+.true-focus-wrapper.is-manual .true-focus-word {
+  animation: none;
+  transition: filter 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease);
+}
+.true-focus-wrapper.is-manual .true-focus-word.active {
+  color: #fff;
+  border-color: var(--border-color);
+}
+
+/* Auto cycle — each word sharp during its slice, blurred otherwise */
+@keyframes true-focus-cycle {
+  0% {
+    filter: blur(var(--blur));
+    border-color: transparent;
+    color: var(--on-dark-mut);
+  }
+  8%, 16% {
+    filter: blur(0px);
+    border-color: var(--border-color);
+    color: #fff;
+  }
+  26%, 100% {
+    filter: blur(var(--blur));
+    border-color: transparent;
+    color: var(--on-dark-mut);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .true-focus-word {
+    animation: none !important;
+    filter: blur(0) !important;
+    color: #fff !important;
+    /* Skip the upward rise — go straight to the final state. */
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build outputs (Netlify builds these from source; never commit)
+dist/
+dist-*/
+dist_*/
+dist-new/
+dist-new-prev/
+dist-prod/
+dist-prod2/
+dist_warm/
+dist-build-*/
+
+# Vite cache
+node_modules/.vite/
+
+# Debug / scratch files left during development
+_cdp_verify.py
+_check2.py
+_check3.py
+_merge_hero.py
+_dev.log
+_shot_*.png
+_shots/
+_prev*/
+_cprof*/
+_b/
+.cdbg_*
+
+# Vite temp config snapshots
+vite.config.js.timestamp-*.mjs
+
+# Editor / OS
+.DS_Store
+*.local
+.vscode/
+.idea/
+
+# Local env
+.env
+.env.*
+!.env.example
