@@ -1,6 +1,5 @@
 import { site } from '../data/site.js';
 import TrueFocus from './TrueFocus.jsx';
-import { AboutEditPad } from './AboutEditPad.jsx';
 
 export function About() {
   const { label, labelCn, heading, headingCn, intro, right, stats } = site.about;
@@ -66,10 +65,6 @@ export function About() {
         </div>
       </div>
 
-      {/* Round 4: draggable / editable adjustment pad so the user can
-          fine-tune the About block alignment themselves and hand back
-          the exact position. Positioned within the (red) section. */}
-      <AboutEditPad />
-    </section>
+      </section>
   );
 }

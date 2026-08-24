@@ -24,6 +24,7 @@ _dev.log
 _shot_*.png
 _shots/
 _prev*/
+_live*/
 _cprof*/
 _b/
 .cdbg_*
