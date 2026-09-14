@@ -283,7 +283,11 @@
         position: absolute; top: 0; left: 0; right: 0;
         z-index: 100;
         display: flex; align-items: center; justify-content: space-between;
-        padding: 22px clamp(20px, 4vw, 56px);
+        /* iOS safe area: 灵动岛 + Home indicator */
+        padding: calc(22px + env(safe-area-inset-top, 0px))
+                 clamp(20px, 4vw, 56px)
+                 22px
+                 clamp(20px, 4vw, 56px);
       }
       .cn-nav-left { display: flex; align-items: center; gap: 10px; }
       .cn-nav-logo { width: 26px; height: 26px; display: inline-block; }
@@ -377,6 +381,233 @@
         .corner-tr        { translate: none; }
         .ring-text-outer  { font-size: 15px; }
         .ring-text-inner  { font-size: 9px; }
+      }
+
+      /* ============================================================
+         MOBILE STONE HERO (≤720px) — iOS 风格真正重做（不是简单缩放）
+         - 隐藏光标专用效果（触屏无意义、耗电）
+         - cn-nav 简化：只留 logo + iOS safe-area
+         - ≤480px 完全隐藏 BENVENUTO 大图（cn-nav "Benvenuto" wordmark 已表品牌）
+         - 居中竖排：Hi! Felix → motto → meta-right
+         - 隐藏装饰：环 + 角落印记
+         - 隐藏 Visual Editor（开发工具）
+         - 大屏手机 481-720 重新引入小号 BENVENUTO
+         - 滚动提示 + 触屏 :active 反馈
+         ============================================================ */
+      @media (max-width: 720px) {
+        /* 触屏：光标特效关掉（省电 + 干净） */
+        .cursor-light, .bloom, .cn-fog { display: none !important; }
+
+        /* cn-nav 简化：只留 logo + 安全区适配 */
+        .cn-nav {
+          padding: calc(14px + env(safe-area-inset-top, 0px))
+                   18px
+                   calc(14px + env(safe-area-inset-bottom, 0px))
+                   18px;
+        }
+        .cn-nav-wordmark { display: none; }
+        .cn-nav-right { display: none; }
+
+        /* Visual Editor 在手机上完全隐藏（开发用按钮在小屏不可用） */
+        .ed-toggle, .ed-panel { display: none !important; }
+
+        /* 默认：≤480 隐藏 BENVENUTO 大图（cn-nav 已表品牌） */
+        .benvenuto-img { display: none; }
+
+        /* 隐藏环 + 角落印记（手机太拥挤） */
+        .rings-wrap { display: none; }
+        .corner-tl, .corner-tr { display: none; }
+
+        /* 撤销桌面 px translate（确保 transform 居中起作用） */
+        .portfolio-carved { display: none; }
+        .ring-rotor-outer, .ring-rotor-inner, .ring-rotor-ai,
+        .meta-left { translate: none; }
+
+        /* 石头背景：在小屏幕上 cover 太"满"会切掉核心主角，改 contain + 居中靠下，
+           让石头永远完整可见，不被裁剪 */
+        .stone, .aperture, .cursor-light {
+          background-size: contain;
+          background-position: center 58%;
+          background-repeat: no-repeat;
+        }
+
+        /* Hi! Felix 居中突出 — 字号按 vw 自适应（不再是固定值）*/
+        .hi-felix {
+          top: 56%;
+          font-size: clamp(22px, 7vw, 32px);
+          transform: translate(-50%, -50%);
+          width: 92%; max-width: 380px;
+          line-height: 1.18;
+          text-align: center;
+          white-space: normal;
+          letter-spacing: -0.01em;
+        }
+
+        /* motto 居中（在石头上加奶白 halo，让浅色文字可读） */
+        .motto {
+          top: 66%;
+          font-size: clamp(12px, 3.4vw, 15px);
+          transform: translate(-50%, -50%);
+          width: 82%; max-width: 320px;
+          text-align: center;
+          line-height: 1.6;
+          color: #d9cdb8;
+          text-shadow: 0 0 8px rgba(255, 245, 225, 0.6);
+        }
+
+        /* meta-right 改底部居中短文案 */
+        .meta-right {
+          top: auto;
+          bottom: 16%;
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%);
+          font-size: clamp(11px, 2.8vw, 13px);
+          max-width: 300px;
+          text-align: center;
+          letter-spacing: 0.14em;
+          color: #6b6155;
+          text-shadow: 0 0 6px rgba(255, 250, 240, 0.8);
+          line-height: 1.55;
+        }
+
+        /* Preloader 在手机上字号小一点 */
+        .cn-preloader__stack .line { font-size: clamp(26px, 9vw, 56px); }
+        .cn-pre-kicker { font-size: 13px; }
+        .cn-preloader__sub { font-size: 11px; letter-spacing: 0.3em; }
+
+        /* 滚动提示：仅手机可见，放在 dithering 上面、meta-right 下面 */
+        .cn-scroll-hint {
+          position: absolute; left: 50%; bottom: 28px;
+          transform: translateX(-50%);
+          z-index: 60;
+          display: flex; flex-direction: column; align-items: center; gap: 4px;
+          color: #6b6155;
+          font-family: 'Inter', sans-serif;
+          font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+          opacity: 0.8;
+          animation: scrollHint 2.2s ease-in-out infinite;
+          pointer-events: none;
+        }
+        .cn-scroll-hint__arrow { font-size: 14px; }
+@keyframes scrollHint {
+        0%, 100% { transform: translate(-50%, 0); opacity: 0.5; }
+        50%      { transform: translate(-50%, 6px); opacity: 1; }
+        }
+
+        /* 手机上底部红色 halftone 矮一点，给文字腾空间 */
+        .dither-bot { height: 14%; }
+      }
+
+      /* ============================================================
+         Tablet / 大屏手机 (721-900px) — 死区修复：
+         之前 ≤720 才隐藏 .cn-nav-wordmark / .cn-nav-right，
+         导致 721-900 区间 BENVENUTO + Contact + Benvenuto 字 重叠。
+         在 900px 之前全部转 mobile 简化版：装饰环/角标/刻字/光效全关，
+         只保留石头 + Hi! Felix + motto + meta 文字。
+
+         同时撤销桌面 13 条 Visual Editor px translate，
+         否则 hi-felix / meta-left / corner 等仍按桌面像素硬偏移，
+         在 721-900 区段会出现 "Hi! Felix 偏右 243px" 这类错位。
+         ============================================================ */
+      @media (max-width: 900px) {
+        .cn-nav-wordmark { display: none; }
+        .cn-nav-center { display: none !important; }
+        .cn-nav-right { display: none; }
+        .benvenuto-img { display: none; }
+        /* 大屏手机/小平板也要简化装饰元素 */
+        .rings-wrap { display: none; }
+        .corner-tl, .corner-tr { display: none; }
+        .portfolio-carved { display: none; }
+        /* 触屏：光标特效关掉（721+ 通常是平板/可触屏笔记本） */
+        .cursor-light, .bloom, .cn-fog { display: none !important; }
+        /* Visual Editor 在 <900px 完全隐藏 */
+        .ed-toggle, .ed-panel { display: none !important; }
+
+        /* 撤销桌面 13 条 Visual Editor px translate（最关键修复！*/
+        .benvenuto-img     { translate: none; }
+        .portfolio-carved  { translate: none; }
+        .ring-rotor-outer  { translate: none; }
+        .ring-rotor-inner  { translate: none; }
+        .ring-rotor-ai     { translate: none; }
+        .meta-left         { translate: none; font-size: revert; }
+        .hi-felix          { translate: none; font-size: revert; }
+        .motto             { translate: none; font-size: revert; }
+        .corner-tl         { translate: none; font-size: revert; }
+        .corner-tr         { translate: none; font-size: revert; }
+      }
+
+      /* ============================================================
+         大屏手机/小平板 (721-900px) — 简化布局：
+         复用 mobile 字体 + 居中竖排 + 石头改 contain
+         ============================================================ */
+      @media (min-width: 721px) and (max-width: 900px) {
+        /* 石头：用 contain 让石头完整可见 */
+        .stone, .aperture, .cursor-light {
+          background-size: contain;
+          background-position: center 55%;
+          background-repeat: no-repeat;
+        }
+
+        /* Hi! Felix 居中突出（按 vw 自适应）*/
+        .hi-felix {
+          top: 55%;
+          font-size: clamp(26px, 4.6vw, 38px);
+          transform: translate(-50%, -50%);
+          width: 80%; max-width: 500px;
+          line-height: 1.15;
+          text-align: center;
+          white-space: normal;
+          letter-spacing: -0.01em;
+        }
+
+        .motto {
+          top: 65%;
+          font-size: clamp(13px, 1.8vw, 17px);
+          transform: translate(-50%, -50%);
+          width: 70%; max-width: 420px;
+          text-align: center;
+          line-height: 1.55;
+          color: #d9cdb8;
+          text-shadow: 0 0 8px rgba(255, 245, 225, 0.6);
+        }
+
+        .meta-right {
+          top: auto;
+          bottom: 14%;
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%);
+          font-size: clamp(12px, 1.6vw, 14px);
+          max-width: 380px;
+          text-align: center;
+          letter-spacing: 0.14em;
+          color: #6b6155;
+          text-shadow: 0 0 6px rgba(255, 250, 240, 0.8);
+          line-height: 1.55;
+        }
+
+        /* 滚动提示：小屏平板也要有 */
+        .cn-scroll-hint {
+          position: absolute; left: 50%; bottom: 28px;
+          transform: translateX(-50%);
+          z-index: 60;
+          display: flex; flex-direction: column; align-items: center; gap: 4px;
+          color: #6b6155;
+          font-family: 'Inter', sans-serif;
+          font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+          opacity: 0.8;
+          animation: scrollHint 2.2s ease-in-out infinite;
+          pointer-events: none;
+        }
+      }
+
+      /* 大屏手机 481-720：调整竖排位置（不重新引入 BENVENUTO 图——
+         图在窄屏会拆成两行 "BENVEN" / "UTO" 不好看，"Hi! Felix Wu" 已是品牌标识）*/
+      @media (min-width: 481px) and (max-width: 720px) {
+        .hi-felix { top: 52%; }
+        .motto    { top: 64%; }
+        .meta-right { bottom: 8%; }
       }
 
       /* ---------- Preloader overlay — 开场字母环旋 + 星系坍缩（Butler 衬线，字体内联避免首屏闪烁） ---------- */
@@ -575,6 +806,12 @@
       <!-- L10 corner stamps -->
       <div class="corner-tl" data-editable="corner-tl">2026 Design</div>
       <div class="corner-tr" data-editable="corner-tr">Based in Guangzhou</div>
+
+      <!-- 滚动提示：仅手机可见 -->
+      <div class="cn-scroll-hint" aria-hidden="true">
+        <span>scroll</span>
+        <span class="cn-scroll-hint__arrow">↓</span>
+      </div>
 
       <!-- L11 bloom -->
       <canvas class="bloom" id="bloomCanvas"></canvas>
@@ -780,7 +1017,8 @@
 
           requestAnimationFrame(frame);
         }
-        frame();
+        // 性能：延迟到 preloader (~4.8s) 结束后再启动红粒子循环，避免与刻字动画争主线程预算
+        setTimeout(frame, 5000);
       })();
 
       /* ============================================================
@@ -866,12 +1104,16 @@
       // BOTTOM — red halftone, an undulating bright "horizon" flows horizontally.
       // Bright zones have NO dots, dark zones have big ones → naturally looks like
       // the reference halftone, with visible fluid motion instead of static stipple.
-      makeFlowHalftone(document.getElementById('ditherBotCanvas'), {
-        cell: 24,
-        flow: 'wave',
-        env: 'botRise',
-        hue0: 16, hue1: 6,
-      });
+      // 性能：半调点阵是 preloader 期间的主线程瓶颈（每帧 ~2000 次 ctx.arc）
+      // 延迟到 preloader 结束后再启动，preloader 期间它反正被挡住不可见
+      setTimeout(function () {
+        makeFlowHalftone(document.getElementById('ditherBotCanvas'), {
+          cell: 24,
+          flow: 'wave',
+          env: 'botRise',
+          hue0: 16, hue1: 6,
+        });
+      }, 5000);
 
       /* ============================================================
        * Visual Editor — 浏览器内可视化调整文字大小与位置

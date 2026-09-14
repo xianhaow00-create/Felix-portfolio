@@ -134,6 +134,19 @@ I’m happiest when I’m making things: brand identities, packaging systems, IP
       size: 'md',
     },
     {
+      id: 'mengniu',
+      title: 'Mengniu — Packaging Comprehensive Project',
+      titleCn: '蒙牛包装综合项目',
+      category: 'Brand Design',
+      type: 'Brand · Packaging',
+      year: '2026',
+      cover: '/works/cover-mengniu.png',
+      work: ['/works/mengniu-work.jpg'],
+      desc:
+        'A comprehensive packaging program for Mengniu — multi-SKU bottle and box systems, endcap cohesion, and shelf presence from concept to print.',
+      size: 'lg',
+    },
+    {
       id: 'pickleball',
       title: 'M+ Pickleball IP Character',
       titleCn: 'M+ 匹克球 IP 形象',

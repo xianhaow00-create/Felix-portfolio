@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { site } from '../data/site.js';
 
 export function Works() {
   const [active, setActive] = useState(null); // active project for lightbox
+  const touchY = useRef(0);
+  const touchDY = useRef(0);
+  const scrolling = useRef(false);
 
   const open = (p) => {
     setActive(p);
@@ -13,8 +16,39 @@ export function Works() {
     document.body.style.overflow = '';
   };
 
+  // ESC closes the lightbox
+  useEffect(() => {
+    if (!active) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [active]);
+
   const slides = (p) =>
     Array.isArray(p.work) ? p.work : [p.work];
+
+  // iOS 风格：触屏下拉手势关闭（仅当内容未滚动时）
+  const onTouchStart = (e) => {
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    touchY.current = t.clientY;
+    touchDY.current = 0;
+    const scrollEl = e.currentTarget.querySelector('.lb__scroll');
+    scrolling.current = scrollEl ? scrollEl.scrollTop > 4 : false;
+  };
+  const onTouchMove = (e) => {
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    touchDY.current = t.clientY - touchY.current;
+  };
+  const onTouchEnd = (e) => {
+    if (scrolling.current) { touchDY.current = 0; return; }
+    // 下滑超过 120px 关闭
+    if (touchDY.current > 120) {
+      close();
+    }
+    touchDY.current = 0;
+  };
 
   return (
     <section className="section" id="work">
@@ -56,8 +90,17 @@ export function Works() {
       </div>
 
       {active && (
-        <div className="lb open" onClick={(e) => e.target === e.currentTarget && close()}>
-          <button className="lb__close" onClick={close} aria-label="Close">×</button>
+        <div
+          className="lb open"
+          role="dialog"
+          aria-modal="true"
+          aria-label={active.title}
+          onClick={(e) => e.target === e.currentTarget && close()}
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+        >
+          <button className="lb__close" onClick={close} aria-label="关闭">×</button>
           <div className="lb__panel" onClick={(e) => e.stopPropagation()}>
             <div className="lb__info">
               <div className="lb__cat">{active.category}</div>

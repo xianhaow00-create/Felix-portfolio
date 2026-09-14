@@ -18,6 +18,20 @@ export function Navigation() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // iOS-style: lock body scroll when drawer is open
+  useEffect(() => {
+    document.body.classList.toggle('nav-locked', open);
+    return () => document.body.classList.remove('nav-locked');
+  }, [open]);
+
+  // ESC closes the menu
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
   const cls = ['nav'];
   if (!past) cls.push('is-hidden');
   if (scrolled) cls.push('scrolled');
@@ -26,7 +40,7 @@ export function Navigation() {
   const close = () => setOpen(false);
 
   return (
-    <nav className={cls.join(' ')}>
+    <nav className={cls.join(' ')} aria-label="主导航">
       <a className="nav__brand" href="#hero" onClick={close}>
         <span className="dot" />
         Felix Wu
@@ -35,8 +49,9 @@ export function Navigation() {
       <button
         type="button"
         className="nav__burger"
-        aria-label="菜单"
+        aria-label={open ? '关闭菜单' : '打开菜单'}
         aria-expanded={open}
+        aria-controls="nav-links"
         onClick={() => setOpen((v) => !v)}
       >
         <span className="nav__burger-bar" />
@@ -46,11 +61,10 @@ export function Navigation() {
 
       <div className="nav__scrim" onClick={close} aria-hidden="true" />
 
-      <div className="nav__links">
+      <div id="nav-links" className="nav__links">
         {site.nav.map((n) => (
           <a key={n.id} className="nav__link" href={`#${n.id}`} onClick={close}>
             {n.label}
-            <span className="cn">{n.cn}</span>
           </a>
         ))}
         <a className="btn nav__cta" href="#contact" onClick={close}>
