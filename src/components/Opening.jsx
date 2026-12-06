@@ -78,6 +78,25 @@ export function Opening() {
             </span>
           ))}
         </div>
+
+        {/* 精简履历：作为首屏的一行小字出现，不再单独成板块。
+            中文为主、英文小字辅助，点号分隔，一眼扫过即可读完。 */}
+        <div className="opening__exp" aria-label="履历">
+          <span className="opening__exp-label">
+            {site.credentials.labelCn}<i>/</i>{site.credentials.label}
+          </span>
+          <div className="opening__exp-list">
+            {site.credentials.items.map((x, i) => (
+              <span className="opening__exp-item" key={x.org}>
+                <b>{x.orgCn}</b>
+                <em>{x.short}</em>
+                {i < site.credentials.items.length - 1 && (
+                  <i className="opening__exp-sep" aria-hidden="true">·</i>
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="opening__marquee" aria-hidden="true">

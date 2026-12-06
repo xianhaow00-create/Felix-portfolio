@@ -50,6 +50,7 @@ dist_prev*/
 dist_old_*/
 
 # CDP 调试脚本 / 截图产物
+_*.cjs
 _perf.cjs
 _diag.cjs
 _shot.cjs

@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Navigation } from './components/Navigation.jsx';
 import { Opening } from './components/Opening.jsx';
-import { Credentials } from './components/Credentials.jsx';
 import { Works } from './components/Works.jsx';
 import { About } from './components/About.jsx';
 import { Traits } from './components/Traits.jsx';
@@ -55,7 +54,6 @@ export default function App() {
       <CursorFire />
       <main>
         <Opening />
-        <Credentials />
         <Works />
         <About />
         <Traits />

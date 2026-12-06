@@ -130,6 +130,64 @@
   color: var(--on-dark);
 }
 
+/* ---- 精简履历：首屏内的一行小字，不单独成板块 ---- */
+.opening__exp {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px clamp(14px, 2.2vw, 30px);
+  margin-top: clamp(36px, 5vw, 64px);
+  opacity: 0;
+  animation: op-fade 1s var(--ease-out) 0.35s forwards;
+}
+
+.opening__exp-label {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.opening__exp-label i {
+  font-style: normal;
+  color: var(--on-dark-mut);
+  margin: 0 6px;
+}
+
+.opening__exp-list {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px clamp(10px, 1.6vw, 20px);
+}
+
+.opening__exp-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  white-space: nowrap;
+}
+.opening__exp-item b {
+  font-family: var(--f-cn);
+  font-size: clamp(0.86rem, 1.15vw, 1rem);
+  font-weight: 500;
+  color: var(--on-dark);
+  letter-spacing: 0.06em;
+}
+.opening__exp-item em {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  color: var(--on-dark-mut);
+}
+.opening__exp-sep {
+  font-style: normal;
+  color: var(--accent);
+  margin-left: clamp(10px, 1.6vw, 20px);
+}
+
 /* big slogan scroll strip */
 .opening__marquee {
   margin-top: clamp(56px, 9vw, 130px);
