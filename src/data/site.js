@@ -39,6 +39,44 @@ export const site = {
     poster: '/works/real/home.jpg',
   },
 
+  // 首屏下方的履历简介条 —— 实习过的品牌，按时间倒序
+  credentials: {
+    label: 'Experience',
+    labelCn: '履历简介',
+    title: 'Where I’ve worked.',
+    titleCn: '实习与任职经历',
+    items: [
+      {
+        org: 'Haitian Flavouring & Food',
+        orgCn: '海天味业',
+        role: 'Brand Design Intern',
+        roleCn: '品牌设计实习',
+        period: '2026',
+      },
+      {
+        org: 'L’Oréal BrandStorm',
+        orgCn: '欧莱雅',
+        role: 'Visual Design Intern',
+        roleCn: '视觉设计实习',
+        period: '2026',
+      },
+      {
+        org: 'Mengniu',
+        orgCn: '蒙牛',
+        role: 'Packaging Design Intern',
+        roleCn: '包装设计实习',
+        period: '2026',
+      },
+      {
+        org: 'FSL Lighting',
+        orgCn: '佛山照明',
+        role: 'Visual Design Intern',
+        roleCn: '视觉设计实习',
+        period: '2025',
+      },
+    ],
+  },
+
   about: {
     label: 'About',
     labelCn: '关于我',
