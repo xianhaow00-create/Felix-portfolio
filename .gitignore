@@ -48,3 +48,18 @@ _unused_backup/
 _img_orig_backup/
 dist_prev*/
 dist_old_*/
+
+# CDP 调试脚本 / 截图产物
+_perf.cjs
+_diag.cjs
+_shot.cjs
+_drawer*.cjs
+_inspect*.cjs
+_full_shot.cjs
+_mobile_*.cjs
+_probe*.cjs
+_dead_list.txt
+_p*.png
+_probe*.png
+_drawer*.png
+_final_check.png
