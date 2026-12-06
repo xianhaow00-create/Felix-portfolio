@@ -42,3 +42,9 @@ vite.config.js.timestamp-*.mjs
 .env
 .env.*
 !.env.example
+
+# Unreferenced source assets moved out of public/ (kept locally, not deployed)
+_unused_backup/
+_img_orig_backup/
+dist_prev*/
+dist_old_*/
